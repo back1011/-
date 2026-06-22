@@ -1,1 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>입장 / 퇴장 룰렛</title>
 
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    font-family: "Malgun Gothic", sans-serif;
+}
+
+.container {
+    text-align: center;
+}
+
+.pointer {
+    width: 0;
+    height: 0;
+    border-left: 20px solid transparent;
+    border-right: 20px solid transparent;
+    border-top: 40px solid #ff3b30;
+    margin: 0 auto -10px;
+    z-index: 10;
+    position: relative;
+}
+
+.wheel {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 8px solid #333;
+    position: relative;
+    overflow: hidden;
+    transition: transform 5s ease-out;
+    margin: 0 auto;
+}
+
+.section {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    top: 0;
+    left: 50%;
+    transform-origin: 0% 100%;
+}
+
+.section1 {
+    background: #4CAF50;
+    transform: rotate(0deg) skewY(-30deg);
+}
+
+.section2 {
+    background: #2196F3;
+    transform: rotate(180deg) skewY(-30deg);
+}
+
+.label {
+    position: absolute;
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    top: 135px;
+    left: 65px;
+}
+
+.spin-btn {
+    margin-top: 30px;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 12px;
+    background: #222;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.spin-btn:hover {
+    background: #444;
+}
+
+.result {
+    margin-top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="pointer"></div>
+
+    <div class="wheel" id="wheel">
+        <div class="section section1">
+            <div class="label">입장</div>
+        </div>
+
+        <div class="section section2">
+            <div class="label">퇴장</div>
+        </div>
+    </div>
+
+    <button class="spin-btn" onclick="spinRoulette()">
+        룰렛 돌리기
+    </button>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+let rotation = 0;
+
+function spinRoulette() {
+
+    const wheel = document.getElementById("wheel");
+    const result = document.getElementById("result");
+
+    const random = Math.random();
+
+    const isEntry = random < 0.5;
+
+    const extraSpin = 360 * 6;
+
+    let targetAngle;
+
+    if (isEntry) {
+        targetAngle = 90;
+    } else {
+        targetAngle = 270;
+    }
+
+    rotation += extraSpin + targetAngle;
+
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    setTimeout(() => {
+        result.textContent =
+            "결과 : " + (isEntry ? "입장 🎉" : "퇴장 🚪");
+    }, 5000);
+}
+</script>
+
+</body>
+</html>
